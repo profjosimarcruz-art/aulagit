@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ficha de Cadastro de Clientes</title>
+  <style>
+    :root{
+      
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --primary: #2b6cb0; 
+      --primary-600: #2c5282;
+      --accent: #38b2ac; 
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+    }
+    *{ box-sizing: border-box; }
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color: var(--text);
+    }
+    .container{
+      max-width: 980px; margin: 40px auto; padding: 16px;
+    }
+    .card{
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    header{
+      display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; padding: 24px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #fff, #fafafa);
+    }
+    .logo{
+      width: 100%; height: 120px; border: 2px dashed var(--border); border-radius: 12px; display:flex; align-items:center; justify-content:center; color: var(--muted); font-weight: 600;
+      background: #fff;
+    }
+    .titles h2{ margin: 0 0 6px 0; color: var(--primary); letter-spacing:.3px; }
+    .titles small{ color: var(--muted); }
+
+    .section-title{
+      padding: 16px 24px; background: #f4f7fb; border-bottom: 1px solid var(--border); color: var(--primary-600); font-weight: 700; letter-spacing:.4px;
+    }
+
+    form{ padding: 24px; }
+
+    .grid{
+      display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr);
+    }
+    .col-12{ grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+
+    label{ display:block; font-size: .9rem; margin-bottom: 6px; color: var(--muted); }
+    input, select{
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background:#fff; color: var(--text);
+      outline: none; transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    input:focus, select:focus{
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(43,108,176,.15);
+    }
+
+    .actions{ display:flex; gap:12px; justify-content:flex-end; margin-top: 8px; }
+    button{
+      border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer; transition: transform .06s ease, filter .2s ease;
+    }
+    .btn-primary{ background: var(--primary); color:#fff; }
+    .btn-primary:hover{ filter: brightness(1.05); }
+    .btn-outline{ background: transparent; color: var(--primary-600); border: 1px solid var(--primary-600); }
+    .btn-outline:hover{ background: #eef4ff; }
+
+    .help{ font-size: .8rem; color: var(--muted); margin-top: 4px; }
+    .error{ font-size: .8rem; color: var(--danger); margin-top: 4px; display:none; }
+
+    @media (max-width: 880px){
+      header{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <div class="logo" id="logoArea">INSERIR LOGO</div>
+        <div class="titles">
+          <h2>DADOS DA EMPRESA</h2>
+          <small>Ficha de Cadastro de Clientes</small>
+        </div>
+      </header>
+
+      <div class="section-title">FICHA DE CADASTRO DE CLIENTES</div>
+
+      <form method="POST" action="/cadastrar" onsubmit="return validar();">
+        <div class="grid">
+          <div class="col-12">
+            <label for="nome">NOME</label>
+            <input id="nome" name="nome" type="text" maxlength="150" required />
+          </div>
+
+          <div class="col-4">
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required />
+            <div class="error" id="err-cpf">CPF inválido.</div>
+          </div>
+          <div class="col-4">
+            <label for="rg">RG</label>
+            <input id="rg" name="rg" type="text" maxlength="20" />
+          </div>
+          <div class="col-4">
+            <label for="data_nasc">DATA DE NASC.</label>
+            <input id="data_nasc" name="data_nasc" type="date" />
+          </div>
+
+          <div class="col-12">
+            <label for="endereco">ENDEREÇO</label>
+            <input id="endereco" name="endereco" type="text" maxlength="200" />
+          </div>
+
+          <div class="col-8">
+            <label for="cidade">CIDADE</label>
+            <input id="cidade" name="cidade" type="text" maxlength="100" />
+          </div>
+          <div class="col-4">
+            <label for="estado">ESTADO</label>
+            <select id="estado" name="estado">
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+
+          <div class="col-4">
+            <label for="telefone">TELEFONE</label>
+            <input id="telefone" name="telefone" type="tel" placeholder="(00) 0000-0000" maxlength="15" />
+          </div>
+          <div class="col-4">
+            <label for="celular">CELULAR</label>
+            <input id="celular" name="celular" type="tel" placeholder="(00) 00000-0000" maxlength="16" />
+          </div>
+          <div class="col-4">
+            <label for="email">E‑MAIL</label>
+            <input id="email" name="email" type="email" maxlength="150" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-outline" type="reset">Limpar</button>
+          <button class="btn-primary" type="submit">Salvar</button>
+        </div>
+        <p class="help">Dica: clique na área "INSERIR LOGO" para enviar a logo da empresa.</p>
+      </form>
+    </div>
+  </div>
+
+  <input id="logoInput" type="file" accept="image/*" hidden />
+  <script>
+    const logoArea = document.getElementById('logoArea');
+    const logoInput = document.getElementById('logoInput');
+    logoArea.addEventListener('click', () => logoInput.click());
+    logoInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        logoArea.style.border = 'none';
+        logoArea.style.background = `center/contain no-repeat url('${reader.result}')`;
+        logoArea.textContent = '';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const cpf = document.getElementById('cpf');
+    cpf.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0,11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2')
+           .replace(/(\d{3})(\d)/, '$1.$2')
+           .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    const tel = (el, celular=false) => el.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, celular?11:10);
+      if(v.length <= 10){
+        v = v.replace(/(\d{2})(\d)/, '($1) $2')
+             .replace(/(\d{4})(\d)/, '$1-$2');
+      } else {
+        v = v.replace(/(\d{2})(\d)/, '($1) $2')
+             .replace(/(\d{5})(\d)/, '$1-$2');
+      }
+      e.target.value = v;
+    });
+    tel(document.getElementById('telefone'));
+    tel(document.getElementById('celular'), true);
+
+    function validarCPF(c){
+      c = c.replace(/\D/g,'');
+      if(c.length !== 11 || /^([0-9])\1{10}$/.test(c)) return false;
+      let soma=0; for(let i=0;i<9;i++) soma += parseInt(c.charAt(i))*(10-i);
+      let d1 = 11 - (soma % 11); if(d1>9) d1 = 0;
+      if(d1 !== parseInt(c.charAt(9))) return false;
+      soma=0; for(let i=0;i<10;i++) soma += parseInt(c.charAt(i))*(11-i);
+      let d2 = 11 - (soma % 11); if(d2>9) d2 = 0;
+      return d2 === parseInt(c.charAt(10));
+    }
+
+    function validar(){
+      const cpfEl = document.getElementById('cpf');
+      const err = document.getElementById('err-cpf');
+      const ok = validarCPF(cpfEl.value);
+      err.style.display = ok ? 'none' : 'block';
+      return ok; 
+    }
+  </script>
+</body>
+</html>
